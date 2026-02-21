@@ -555,8 +555,8 @@ func (s *x402HTTPResourceServer) extractPayment(adapter HTTPAdapter) *x402.Payme
 	return &x402.PaymentPayload{
 		X402Version: payload.X402Version,
 		Payload:     payload.Payload,
-		Accepted:    x402.PaymentRequirements{}, // TODO: Convert
-		Resource:    nil,
+		Accepted:    payload.Accepted,
+		Resource:    payload.Resource,
 		Extensions:  payload.Extensions,
 	}
 }
@@ -627,7 +627,8 @@ func (s *x402HTTPResourceServer) createHTTPResponse(paymentRequired x402.Payment
 	v2Required := types.PaymentRequired{
 		X402Version: 2,
 		Error:       paymentRequired.Error,
-		Resource:    nil, // TODO: convert
+		Resource:    paymentRequired.Resource,
+		Accepts:     paymentRequired.Accepts,
 		Extensions:  paymentRequired.Extensions,
 	}
 	return s.createHTTPResponseV2(v2Required, isWebBrowser, paywallConfig, customHTML, nil)
